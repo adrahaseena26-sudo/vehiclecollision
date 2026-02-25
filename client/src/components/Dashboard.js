@@ -27,7 +27,7 @@ const Dashboard = ({
 }) => {
   return (
     <div className="dashboard">
-      <div className="dashboard-row">
+      <div className="dashboard-row tracking-layout">
         <LocationTrackingControl
           currentUser={currentUser}
           vehicles={vehicles}
@@ -39,6 +39,11 @@ const Dashboard = ({
           onUpdateUser={onUpdateUser}
           onStopGPS={onStopGPS}
           onBackToLanding={onBackToLanding}
+        />
+        <VehiclePositionsMap 
+          vehicles={vehicles}
+          allUsers={allUsers}
+          currentUser={currentUser}
         />
       </div>
 
@@ -59,13 +64,6 @@ const Dashboard = ({
         <SystemStatus status={systemStatus} />
       </div>
 
-      <div className="dashboard-row full-width">
-        <VehiclePositionsMap 
-          vehicles={vehicles}
-          allUsers={allUsers}
-          currentUser={currentUser}
-        />
-      </div>
     </div>
   );
 };

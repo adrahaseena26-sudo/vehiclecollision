@@ -71,6 +71,7 @@ function App() {
   const [aboutLegalView, setAboutLegalView] = useState(null);
   const [showContact, setShowContact] = useState(false);
   const [showFeedback, setShowFeedback] = useState(false);
+  const [latestUserLocation, setLatestUserLocation] = useState(null);
 
   // Separate useEffect for socket setup
   useEffect(() => {
@@ -666,6 +667,7 @@ function App() {
     
     // Set GPS status to inactive
     setGpsStatus("inactive");
+    setLatestUserLocation(null);
     console.log("GPS tracking stopped");
   };
 
@@ -712,6 +714,9 @@ function App() {
   };
 
   const handleLocationUpdate = (vehicleData) => {
+    if (!currentUser || vehicleData?.phoneNumber === currentUser.phoneNumber) {
+      setLatestUserLocation(vehicleData);
+    }
     socket.emit("location-update", vehicleData);
   };
 
@@ -872,7 +877,7 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <div className="header-content">
+               <div className="header-content">
           <div className="header-main">
             <button 
               className="back-btn"
